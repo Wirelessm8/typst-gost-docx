@@ -14,18 +14,18 @@
 ## Зачем это нужно
 
 Некоторые исследователи и студенты пишут работы в **Typst**
-(современная, быстрая вёрстка), но большинство журналов всё ещё требуют submission в
+(современная, быстрая вёрстка), но большинство журналов всё ещё требуют
 **Word (.docx)**, оформленный по **ГОСТ 7.32-2017** или шаблону издательства.
-Typical conversion tools fail on exactly what matters:
+Типичные инструменты конвертации терпят неудачу именно там, где это важно:
 
-- ❌ pandoc `-f typst` — broken reader, crashes on plain text;
-- ❌ PDF→DOCX converters — equations become images or raw text;
-- ❌ most Typst→DOCX tools — formulas are not editable OMML objects.
+- ❌ pandoc `-f typst` — сломанный reader, падает на обычном тексте;
+- ❌ конвертеры PDF→DOCX — формулы превращаются в картинки или сырой текст;
+- ❌ большинство Typst→DOCX-утилит — формулы не являются редактируемыми OMML-объектами.
 
-**typst-gost-docx** solves this by using **tydo** — the only checked tool that
-produces **real, editable OMML equations** in Word — and adds a post-processing
-layer that restores the typography, alignment, figure grids and page numbering
-required by Russian standards.
+**typst-gost-docx** решает это через **tydo** — единственный проверенный
+инструмент, создающий **настоящие редактируемые OMML-формулы** в Word — и
+добавляет слой постобработки, который восстанавливает типографику, выравнивание,
+figure-сетки (grid) и нумерацию страниц, требуемые российскими стандартами.
 
 ## Возможности
 
