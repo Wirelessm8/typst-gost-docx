@@ -1,0 +1,28 @@
+# typst-gost-docx — Python-зависимости пайплайна Typst -> DOCX
+#
+# Внешние CLI-инструменты (устанавливаются отдельно, не pip):
+#   - typst   >= 0.15   (https://typst.app)
+#   - pandoc  >= 3.14   (требуется tydo; https://github.com/jgm/pandoc)
+#   - LibreOffice (soffice) — опционально, для PDF-превью (--render)
+#
+# Установка:  pip install -r requirements.txt
+#   или:     ./setup.sh   (создаёт venv через uv и ставит pandoc)
+
+# Основной конвертер Typst -> DOCX с настоящими OMML-формулами.
+# Тянет за собой: lxml>=6,<7, python-docx>=1.2,<2, rich>=14,<15.
+tydo==0.1.1
+
+# Работа с DOCX в style_fix.py / repair_grids.py / validate.py
+# (типографика, выравнивание, восстановление grid-фигур, валидация).
+python-docx==1.2.0
+
+# XML-парсер (используется python-docx и tydo).
+lxml>=6.0,<7
+
+# Красивый вывод в консоли (зависимость tydo, фиксируем явно).
+rich>=14.0,<15
+
+# --- Необязательно ---------------------------------------------------------
+# Резервный путь PDF -> DOCX (формулы теряются; на NixOS нужен
+# LD_LIBRARY_PATH=<gcc-lib>/lib). Раскомментируйте при необходимости:
+# pdf2docx==0.5.13

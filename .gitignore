@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Артефакты конвертации
+patched_pkgs/
+conv/
+render/
+*.docx
+*.pdf
+*.log
+!examples/*.typ
+
+# Служебные
+*.tmp
+.DS_Store
